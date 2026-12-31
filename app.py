@@ -18,12 +18,17 @@ st.write(
 
 @st.cache_resource
 def load_models():
-    model = joblib.load("phishing_model.pkl")
-    tfidf = joblib.load("tfidf_vectorizer.pkl")
+
+    model = joblib.load("phishing_model (1).pkl")
+    tfidf = joblib.load("tfidf_vectorizer (1).pkl")
+
     return model, tfidf
+
 
 try:
     model, tfidf = load_models()
+
+    st.success("AI Model Loaded Successfully!")
 
     email_text = st.text_area(
         "Enter Email Text",
@@ -46,8 +51,11 @@ try:
             st.divider()
 
             if prediction == 1:
+
                 st.error("🚨 RESULT: PHISHING EMAIL")
+
             else:
+
                 st.success("✅ RESULT: SAFE EMAIL")
 
             st.write(
@@ -59,18 +67,27 @@ try:
             )
 
             if prediction == 1:
+
                 st.warning(
                     "Avoid clicking suspicious links or sharing "
                     "personal and financial information."
                 )
+
             else:
+
                 st.info(
                     "No phishing detected by the model. "
                     "Still verify the sender and links carefully."
                 )
 
         else:
+
             st.warning("Please paste an email first.")
 
 except Exception as e:
+
     st.error(f"Model loading error: {e}")
+
+
+
+
